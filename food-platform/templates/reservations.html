@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Reservations — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <h1>Reserve a table</h1>
+  <p class="muted">Same account, same order history — no separate reservations app.</p>
+
+  {% if not current_user_id %}
+  <p class="login-prompt">
+    <a class="text-link" href="{{ url_for('login', next=url_for('reservations')) }}">Log in</a>
+    or <a class="text-link" href="{{ url_for('register') }}">create an account</a> to reserve a table.
+  </p>
+  {% endif %}
+
+  <form class="stacked-form" method="post">
+    <fieldset {% if not current_user_id %}disabled{% endif %}>
+      <label>
+        Restaurant
+        <select name="restaurant_id" required>
+          {% for r in restaurants %}
+          <option value="{{ r['id'] }}">{{ r['name'] }} — {{ r['zone'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="form-row">
+        <label>
+          Party size
+          <input type="number" name="party_size" min="1" max="20" value="2" required>
+        </label>
+        <label>
+          Date
+          <input type="date" name="res_date" required>
+        </label>
+        <label>
+          Time
+          <input type="time" name="res_time" required>
+        </label>
+      </div>
+      <button type="submit" class="btn">Reserve table</button>
+    </fieldset>
+  </form>
+</section>
+
+<section class="wrap section">
+  <h2>Upcoming reservations</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Restaurant</th><th>Party</th><th>Date</th><th>Time</th></tr>
+      </thead>
+      <tbody>
+        {% for res in reservations %}
+        <tr>
+          <td>{{ res['customer_name'] }}</td>
+          <td>{{ res['restaurant_name'] }}</td>
+          <td>{{ res['party_size'] }}</td>
+          <td>{{ res['res_date'] }}</td>
+          <td>{{ res['res_time'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="muted">No reservations yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

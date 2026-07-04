@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Log in — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section auth-section">
+  <div class="auth-card">
+    <h1>Log in</h1>
+    <p class="muted">Log in to order, reserve tables, book events, and see your booking details.</p>
+
+    <form class="stacked-form" method="post">
+      <label>
+        Email
+        <input type="email" name="email" required autofocus>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required>
+      </label>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <p class="muted small auth-switch">
+      New to PlateHub? <a class="text-link" href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}PlateHub — Food, Tables & Events, Unified{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">One platform, three lanes, zero app-switching</p>
+    <h1>Order dinner, book the table, <br>find tonight's show — in one search.</h1>
+
+    <form class="unified-search" action="{{ url_for('search') }}" method="get">
+      <div class="mode-tabs">
+        <label class="mode-tab">
+          <input type="radio" name="mode" value="delivery" checked>
+          <span>Delivery</span>
+        </label>
+        <label class="mode-tab">
+          <input type="radio" name="mode" value="reserve">
+          <span>Reserve</span>
+        </label>
+        <label class="mode-tab">
+          <input type="radio" name="mode" value="events">
+          <span>Events</span>
+        </label>
+      </div>
+      <div class="search-row">
+        <input type="text" name="q" placeholder="Cuisine, restaurant, or neighborhood…" aria-label="Search">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <div class="hero-stats">
+      <div><strong>{{ featured|length }}+</strong><span>Partner kitchens</span></div>
+      <div><strong>3</strong><span>Services, one ticket</span></div>
+      <div><strong>0%</strong><span>App-switching</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Top rated right now</h2>
+    <a href="{{ url_for('restaurants_page') }}" class="text-link">See all restaurants →</a>
+  </div>
+  <div class="card-grid">
+    {% for r in featured %}
+    <a class="card restaurant-card" href="{{ url_for('restaurant_detail', restaurant_id=r['id']) }}">
+      <div class="card-top">
+        <span class="tag">{{ r['cuisine'] }}</span>
+        <span class="rating">★ {{ r['rating'] }}</span>
+      </div>
+      <h3>{{ r['name'] }}</h3>
+      <p class="muted">{{ r['zone'] }} · {{ r['eta_minutes'] }} min</p>
+      <p>{{ r['description'] }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Happening this month</h2>
+    <a href="{{ url_for('events_page') }}" class="text-link">See all events →</a>
+  </div>
+  <div class="card-grid">
+    {% for e in events %}
+    <div class="card event-card">
+      <span class="tag tag-event">{{ e['event_date'] }}</span>
+      <h3>{{ e['title'] }}</h3>
+      <p class="muted">{{ e['venue'] }} · {{ e['zone'] }}</p>
+      <p>{{ e['description'] }}</p>
+      <p class="price">{{ 'Free' if e['price'] == 0 else '₹%.0f'|format(e['price']) }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section pillars">
+  <div class="pillar">
+    <span class="pillar-num">Delivery</span>
+    <p>Order from local kitchens without a stack of separate apps or duplicated fees.</p>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">Reservations</span>
+    <p>Hold a table in seconds — the same account, the same order history.</p>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">Events</span>
+    <p>Discover live shows and food festivals happening near the tables you already love.</p>
+  </div>
+</section>
+{% endblock %}

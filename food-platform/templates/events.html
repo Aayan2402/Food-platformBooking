@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Events — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <h1>Discover events</h1>
+  <p class="muted">Live shows and food festivals near the restaurants you already browse.</p>
+
+  {% if not current_user_id %}
+  <p class="login-prompt">
+    <a class="text-link" href="{{ url_for('login', next=url_for('events_page')) }}">Log in</a>
+    or <a class="text-link" href="{{ url_for('register') }}">create an account</a> to book tickets.
+  </p>
+  {% endif %}
+
+  <div class="card-grid">
+    {% for e in events %}
+    <div class="card event-card">
+      <span class="tag tag-event">{{ e['event_date'] }}</span>
+      <h3>{{ e['title'] }}</h3>
+      <p class="muted">{{ e['venue'] }} · {{ e['zone'] }}</p>
+      <p>{{ e['description'] }}</p>
+      <p class="price">{{ 'Free' if e['price'] == 0 else '₹%.0f'|format(e['price']) }}</p>
+
+      <form class="inline-form" action="{{ url_for('book_event', event_id=e['id']) }}" method="post">
+        <input type="number" name="tickets" min="1" max="10" value="1" {% if not current_user_id %}disabled{% endif %}>
+        <button type="submit" class="btn btn-small" {% if not current_user_id %}disabled{% endif %}>Book tickets</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

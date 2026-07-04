@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Reviews — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <h1>Write a review, earn points</h1>
+  <p class="muted">
+    Star ratings alone don't teach a recommendation engine anything. Tell us what you
+    actually tasted — the more descriptive your review, the more points you earn.
+  </p>
+
+  {% if not current_user_id %}
+  <p class="login-prompt">
+    <a class="text-link" href="{{ url_for('login', next=url_for('reviews_page')) }}">Log in</a>
+    or <a class="text-link" href="{{ url_for('register') }}">create an account</a> to write a review and earn points.
+  </p>
+  {% endif %}
+
+  <form class="stacked-form" method="post" id="reviewForm">
+    <fieldset {% if not current_user_id %}disabled{% endif %}>
+      <label>
+        Restaurant
+        <select name="restaurant_id" required>
+          {% for r in restaurants %}
+          <option value="{{ r['id'] }}">{{ r['name'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Rating
+        <select name="rating" required>
+          <option value="5">★★★★★ Excellent</option>
+          <option value="4">★★★★ Good</option>
+          <option value="3">★★★ Average</option>
+          <option value="2">★★ Poor</option>
+          <option value="1">★ Terrible</option>
+        </select>
+      </label>
+      <label>
+        Your review
+        <textarea name="body" id="reviewBody" rows="4"
+          placeholder="What did you order? What stood out — flavor, texture, service, pacing?" required></textarea>
+      </label>
+      <p class="muted small" id="wordHint">0 words — longer, descriptive reviews earn more points.</p>
+      <button type="submit" class="btn">Submit review</button>
+    </fieldset>
+  </form>
+</section>
+
+<section class="wrap section">
+  <h2>Top reviewers</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Reviewer</th><th>Badge</th><th>Reviews</th><th>Total points</th></tr>
+      </thead>
+      <tbody>
+        {% for row in leaderboard %}
+        <tr>
+          <td>{{ row['name'] }}</td>
+          <td><span class="points-badge">{{ row['badge'] }}</span></td>
+          <td>{{ row['review_count'] }}</td>
+          <td>{{ row['total_points'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="muted">No reviewers yet — submit the first review!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Recent reviews</h2>
+  <div class="review-list">
+    {% for rv in reviews %}
+    <div class="review-card">
+      <div class="review-head">
+        <strong>{{ rv['reviewer_name'] }}</strong>
+        <span class="muted">on {{ rv['restaurant_name'] }}</span>
+        <span class="rating">★ {{ rv['rating'] }}</span>
+        <span class="points-badge">+{{ rv['points'] }} pts</span>
+      </div>
+      <p>{{ rv['body'] }}</p>
+    </div>
+    {% else %}
+    <p class="muted">No reviews yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

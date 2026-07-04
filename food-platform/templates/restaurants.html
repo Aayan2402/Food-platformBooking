@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Delivery — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <h1>Order delivery</h1>
+  <p class="muted">Filter by cuisine, restaurant name, or neighborhood zone.</p>
+
+  <form class="filter-bar" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search cuisine or restaurant…">
+    <select name="zone">
+      <option value="">All zones</option>
+      {% for z in zones %}
+      <option value="{{ z }}" {% if z == zone %}selected{% endif %}>{{ z }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+
+  <div class="card-grid">
+    {% for r in restaurants %}
+    <a class="card restaurant-card" href="{{ url_for('restaurant_detail', restaurant_id=r['id']) }}">
+      <div class="card-top">
+        <span class="tag">{{ r['cuisine'] }}</span>
+        <span class="rating">★ {{ r['rating'] }}</span>
+      </div>
+      <h3>{{ r['name'] }}</h3>
+      <p class="muted">{{ r['zone'] }} · {{ r['eta_minutes'] }} min</p>
+      <p>{{ r['description'] }}</p>
+    </a>
+    {% else %}
+    <p>No restaurants match that search. Try a different zone or keyword.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

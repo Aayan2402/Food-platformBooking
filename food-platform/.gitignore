@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Flask / app data
+database.db
+instance/
+
+# OS / editor
+.DS_Store
+.vscode/
+*.log

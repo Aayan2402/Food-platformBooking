@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — PlateHub{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <h1>Your cart</h1>
+
+  {% if not cart %}
+    <p class="muted">Your cart is empty. <a class="text-link" href="{{ url_for('restaurants_page') }}">Browse restaurants →</a></p>
+  {% else %}
+    <div class="cart-list">
+      {% for item in cart %}
+      <div class="cart-row">
+        <span>{{ item['name'] }}</span>
+        <span class="price">₹{{ '%.0f'|format(item['price']) }}</span>
+        <form action="{{ url_for('remove_from_cart', index=loop.index0) }}" method="post">
+          <button type="submit" class="btn btn-ghost btn-small">Remove</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="price">₹{{ '%.0f'|format(total) }}</span>
+    </div>
+
+    {% if current_user_id %}
+    <form class="checkout-form" action="{{ url_for('checkout') }}" method="post">
+      <button type="submit" class="btn">Place order as {{ current_user_name }}</button>
+    </form>
+    {% else %}
+    <p class="login-prompt">
+      <a class="text-link" href="{{ url_for('login', next=url_for('cart_page')) }}">Log in</a>
+      or <a class="text-link" href="{{ url_for('register') }}">create an account</a> to place this order.
+    </p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
